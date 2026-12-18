@@ -40,7 +40,7 @@ extern "MIX_Version" version() -> i32
 
 // ## The mixer, which owns a device
 
-extern "MIX_CreateMixerDevice" create_mixer_device(devid: u32, spec: *AudioSpec) -> *Mixer
+extern "MIX_CreateMixerDevice" create_mixer_device(devid: u32, spec: *const AudioSpec) -> *Mixer
 extern "MIX_DestroyMixer" destroy_mixer(mixer: *Mixer)
 extern "MIX_GetMixerGain" get_mixer_gain(mixer: *Mixer) -> f32
 extern "MIX_SetMixerGain" set_mixer_gain(mixer: *Mixer, gain: f32) -> bool
@@ -50,9 +50,9 @@ extern "MIX_ResumeAllTracks" resume_all_tracks(mixer: *Mixer) -> bool
 
 // ## Loaded sounds
 
-extern "MIX_LoadAudio" load_audio(mixer: *Mixer, path: *u8, predecode: bool) -> *Audio
-extern "MIX_LoadRawAudio" load_raw_audio(mixer: *Mixer, data: *u8, len: usize,
-                                         spec: *AudioSpec) -> *Audio
+extern "MIX_LoadAudio" load_audio(mixer: *Mixer, path: *const u8, predecode: bool) -> *Audio
+extern "MIX_LoadRawAudio" load_raw_audio(mixer: *Mixer, data: *const u8, len: usize,
+                                         spec: *const AudioSpec) -> *Audio
 extern "MIX_CreateSineWaveAudio" create_sine_wave_audio(mixer: *Mixer, hz: i32, amplitude: f32,
                                                         ms: i64) -> *Audio
 extern "MIX_DestroyAudio" destroy_audio(audio: *Audio)
